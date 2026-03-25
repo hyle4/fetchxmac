@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fetchxmac"
+version = "0.1.0"
+description = "macOS CLI for reading your X home feed and posting with a persistent Chrome session"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "undetected-chromedriver>=3.5",
+    "selenium>=4.0",
+]
+
+[project.scripts]
+fetchxmac = "fetchxmac.cli:main"
+fetchxmac-kill = "fetchxmac.cli:kill_cmd"
+
+[tool.setuptools]
+packages = ["fetchxmac"]
+
+[tool.setuptools.package-dir]
+fetchxmac = "."
